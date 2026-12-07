@@ -17,16 +17,31 @@ interface Res {
 }
 
 const share = defineSource(async () => {
-  const res = await Promise.all(["create", "ideas", "programmer", "share"]
-    .map(k => myFetch(`https://www.v2ex.com/feed/${k}.json`) as Promise<Res>))
-  return res.map(k => k.items).flat().map(k => ({
-    id: k.id,
-    title: k.title,
+  const feeds = await Promise.allSettled(["create", "ideas", "programmer", "share"].map(async (node) => {
+    const feed = await myFetch<Res>(`https://www.v2ex.com/feed/${node}.json`)
+    if (!Array.isArray(feed?.items)) throw new Error(`Invalid V2EX feed: ${node}`)
+    return feed.items
+  }))
+  const topics = new Map<string, Res["items"][number]>()
+  const timestamp = (item: Res["items"][number]) => Date.parse(item.date_modified ?? item.date_published) || 0
+  for (const feed of feeds) {
+    if (feed.status === "rejected") continue
+    for (const item of feed.value) {
+      if (!item?.id || !item.title || !item.url) continue
+      const previous = topics.get(item.id)
+      if (!previous || timestamp(item) > timestamp(previous)) topics.set(item.id, item)
+    }
+  }
+  // Keep the API's stale-cache fallback when no node returns usable topics.
+  if (!topics.size) throw new Error("V2EX feeds returned no usable topics")
+  return [...topics.values()].sort((a, b) => timestamp(b) - timestamp(a)).map(item => ({
+    id: item.id,
+    title: item.title,
     extra: {
-      date: k.date_modified ?? k.date_published,
+      date: item.date_modified ?? item.date_published,
     },
-    url: k.url,
-  })).sort((m, n) => m.extra.date < n.extra.date ? 1 : -1)
+    url: item.url,
+  }))
 })
 
 export default defineSource({

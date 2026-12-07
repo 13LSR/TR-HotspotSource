@@ -5,6 +5,8 @@ export async function rss2json(url: string): Promise<RSSInfo | undefined> {
   if (!/^https?:\/\/[^\s$.?#].\S*/i.test(url)) return
 
   const data = await myFetch(url, {
+    // Some RSS servers require compression; Workers may not send this header automatically.
+    headers: { "Accept-Encoding": "gzip" },
     responseType: "text",
   })
 

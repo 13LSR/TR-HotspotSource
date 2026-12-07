@@ -43,6 +43,7 @@ if (process.env.VERCEL) {
   // }
 } else if (process.env.CF_PAGES) {
   nitroOption.preset = "cloudflare-pages"
+  nitroOption.cloudflare = { nodeCompat: true }
   nitroOption.unenv = {
     alias: {
       "safer-buffer": "node:buffer",

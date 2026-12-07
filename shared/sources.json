@@ -1,4 +1,39 @@
 {
+  "openrouter": {
+    "redirect": "openrouter-ranking",
+    "name": "OpenRouter",
+    "type": "hottest",
+    "desc": "OpenRouter 日榜：按真实 token 用量排名（不含 BYOK），每 24 小时按访问刷新。支持模型榜和提供商汇总。",
+    "column": "tech",
+    "home": "https://openrouter.ai/rankings",
+    "color": "violet",
+    "interval": 86400000,
+    "maxItems": 20,
+    "title": "模型排名"
+  },
+  "openrouter-ranking": {
+    "name": "OpenRouter",
+    "type": "hottest",
+    "desc": "OpenRouter 日榜：按真实 token 用量排名（不含 BYOK），每 24 小时按访问刷新。支持模型榜和提供商汇总。",
+    "column": "tech",
+    "home": "https://openrouter.ai/rankings",
+    "color": "violet",
+    "interval": 86400000,
+    "maxItems": 20,
+    "title": "模型排名"
+  },
+  "openrouter-latest": {
+    "name": "OpenRouter",
+    "type": "realtime",
+    "desc": "最近 72 小时在 OpenRouter 上架的模型，展示输入、输出价格及上架日期。每小时按访问刷新。",
+    "column": "tech",
+    "home": "https://openrouter.ai/models?order=newest",
+    "color": "violet",
+    "interval": 3600000,
+    "maxItems": null,
+    "cacheEmpty": true,
+    "title": "模型上线"
+  },
   "v2ex": {
     "redirect": "v2ex-share",
     "name": "V2EX",
@@ -342,32 +377,64 @@
     "color": "orange",
     "interval": 600000
   },
+  "showhn": {
+    "title": "热门新产品",
+    "name": "Show HN",
+    "type": "hottest",
+    "desc": "Hacker News Show HN 热门页，按官网热度顺序展示，赞数为 points。",
+    "column": "tech",
+    "home": "https://news.ycombinator.com/show",
+    "color": "orange",
+    "interval": 1800000
+  },
+  "csdn": {
+    "name": "CSDN",
+    "type": "hottest",
+    "desc": "CSDN 博客热榜，展示文章标题、作者和热度。",
+    "column": "tech",
+    "home": "https://www.csdn.net",
+    "color": "red",
+    "interval": 1800000
+  },
+  "oschina": {
+    "name": "开源中国",
+    "type": "realtime",
+    "desc": "通过 Google News RSS 聚合开源中国资讯，点击前往聚合链接。",
+    "column": "tech",
+    "home": "https://www.oschina.net",
+    "color": "red",
+    "interval": 1800000
+  },
   "producthunt": {
+    "title": "热门产品",
     "name": "Product Hunt",
     "type": "hottest",
+    "desc": "官方 API 今日热门产品；未配置 Token 时使用 RSS，赞数和评论数不可用。",
     "column": "tech",
     "home": "https://www.producthunt.com/",
     "color": "red",
-    "interval": 600000
+    "interval": 1800000
   },
   "github": {
     "redirect": "github-trending-today",
-    "name": "Github",
+    "name": "GitHub",
     "type": "hottest",
+    "desc": "GitHub Trending 日榜，展示仓库简介、作者头像、总 Star 和今日新增 Star。",
     "column": "tech",
-    "home": "https://github.com/",
+    "home": "https://github.com/trending?since=daily",
     "color": "gray",
     "interval": 600000,
-    "title": "Today"
+    "title": "今日热榜"
   },
   "github-trending-today": {
-    "name": "Github",
+    "name": "GitHub",
     "type": "hottest",
+    "desc": "GitHub Trending 日榜，展示仓库简介、作者头像、总 Star 和今日新增 Star。",
     "column": "tech",
-    "home": "https://github.com/",
+    "home": "https://github.com/trending?since=daily",
     "color": "gray",
     "interval": 600000,
-    "title": "Today"
+    "title": "今日热榜"
   },
   "bilibili": {
     "redirect": "bilibili-hot-search",

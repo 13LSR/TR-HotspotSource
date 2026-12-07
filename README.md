@@ -1,137 +1,69 @@
-![](./public/og-image.png)
+# TR-HotspotSource
 
-English | [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md)
+[简体中文](README.zh-CN.md) | English | [日本語](README.ja-JP.md)
 
-> [!NOTE]
-> NewsNext, the next gen of NewsNow, is coming soon, join the [waitlist](https://tally.so/r/yPBBYg).
+A news and developer-trends dashboard maintained by [13LSR](https://github.com/13LSR), built on [NewsNow](https://github.com/ourongxing/newsnow). Follow AI model usage, new products, open-source projects, and news from China and around the world in one place.
 
-**_Elegant reading of real-time and hottest news_**
+![TR-HotspotSource](public/og-image.svg)
 
-## Features
+## Sources and features
 
-- Clean and elegant UI design for optimal reading experience
-- Real-time updates on trending news
-- GitHub OAuth login with data synchronization
-- 30-minute default cache duration (logged-in users can force refresh)
-- Adaptive scraping interval (minimum 2 minutes) based on source update frequency to optimize resource usage and prevent IP bans
-- support MCP server
+| Source | What you can see |
+| --- | --- |
+| OpenRouter rankings | Daily top 20 models by token usage, volume, share, rank changes and provider summaries within the top 20 |
+| OpenRouter new models | Models added in the past 72 hours, input/output prices and listing dates |
+| Show HN | Popular new products, points, comments and publication dates |
+| Product Hunt | Product names, votes, comments and launch dates; requires a Developer Token |
+| GitHub Trending | Owner avatars, total stars and stars gained today |
+| CSDN / OSChina | CSDN hot articles and OSChina news aggregated through Google News RSS |
 
-```json
-{
-  "mcpServers": {
-    "newsnow": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "newsnow-mcp-server"
-      ],
-      "env": {
-        "BASE_URL": "https://newsnow.busiyi.world"
-      }
-    }
-  }
-}
-```
-You can change the `BASE_URL` to your own domain.
+Also retains the upstream source catalog, search, customizable columns, PWA support and optional GitHub login. Actual source availability depends on the deployment network and upstream responses. OpenRouter ranking share covers the top 20 only; provider grouping means model developers. See [statistical definitions](docs/openrouter.md).
 
-## Deployment
+## Local development
 
-### Basic Deployment
-
-For deployments without login and caching:
-
-1. Fork this repository
-2. Import to platforms like Cloudflare Page or Vercel
-
-### Cloudflare Page Configuration
-
-- Build command: `pnpm run build`
-- Output directory: `dist/output/public`
-
-### GitHub OAuth Setup
-
-1. [Create a GitHub App](https://github.com/settings/applications/new)
-2. No special permissions required
-3. Set callback URL to: `https://your-domain.com/api/oauth/github` (replace `your-domain` with your actual domain)
-4. Obtain Client ID and Client Secret
-
-### Environment Variables
-
-Refer to `example.env.server`. For local development, rename it to `.env.server` and configure:
-
-```env
-# Github Client ID
-G_CLIENT_ID=
-# Github Client Secret
-G_CLIENT_SECRET=
-# JWT Secret, usually the same as Client Secret
-JWT_SECRET=
-# Initialize database, must be set to true on first run, can be turned off afterward
-INIT_TABLE=true
-# Whether to enable cache
-ENABLE_CACHE=true
-```
-
-### Database Support
-
-Supported database connectors: https://db0.unjs.io/connectors
-**Cloudflare D1 Database** is recommended.
-
-1. Create D1 database in Cloudflare Worker dashboard
-2. Configure database_id and database_name in wrangler.toml
-3. If wrangler.toml doesn't exist, rename example.wrangler.toml and modify configurations
-4. Changes will take effect on next deployment
-
-### Docker Deployment
-
-In project root directory:
-
-```sh
-docker compose up
-```
-
-You can also set Environment Variables in `docker-compose.yml`.
-
-## Development
-
-> [!Note]
-> Requires Node.js >= 20
+Use Node.js 24 and the pnpm version declared in `package.json`.
 
 ```sh
 corepack enable
-pnpm i
+pnpm install --frozen-lockfile
+```
+
+Copy `example.env.server` to `.env.server`, fill in any needed server secrets, then run:
+
+```sh
 pnpm dev
 ```
 
-### Adding Data Sources
+For local Cloudflare preview, put secrets such as `PRODUCTHUNT_API_TOKEN` in `.dev.vars` and run `pnpm preview`. These local configuration files are ignored by Git. Never put tokens in frontend code or commit them. See [product source configuration](docs/product-sources.md).
 
-Refer to `shared/sources` and `server/sources` directories. The project provides complete type definitions and a clean architecture.
+## Cloudflare Pages + D1
 
-For detailed instructions on how to add new sources, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The project is configured for Pages static assets plus API functions and a D1 cache. It is intended for use within the Free plan; traffic and upstream access determine actual resource usage.
 
-## Roadmap
+1. Connect this repository to Pages. Use `pnpm run build` as the build command and `dist/output/public` as the output directory. Set build variables `CF_PAGES=1` and `NODE_VERSION=24`.
+2. Create a D1 database and bind it as **`NEWSNOW_DB`**. Configure production and preview bindings separately.
+3. Enable the `nodejs_compat` compatibility flag. Set runtime variables `ENABLE_CACHE=true` and `INIT_TABLE=true`.
+4. To enable Product Hunt, add the secret `PRODUCTHUNT_API_TOKEN` in Pages settings. Local `.dev.vars` is not uploaded to Cloudflare.
+5. After initializing the required tables, `INIT_TABLE` can be set to `false`. If you enable GitHub login, initialize the user tables before disabling it.
 
-- Add **multi-language support** (English, Chinese, more to come).
-- Improve **personalization options** (category-based news, saved preferences).
-- Expand **data sources** to cover global news in multiple languages.
+For CLI deployments, copy `example.wrangler.toml` to `wrangler.toml` and fill in your database ID. Detailed instructions: [Cloudflare and OpenRouter](docs/openrouter.md). No live deployment domain is configured in this repository yet; set your own canonical URL, absolute social-preview image URL and sitemap when deploying.
 
-**_release when ready_**
-![](https://testmnbbs.oss-cn-zhangjiakou.aliyuncs.com/pic/20250328172146_rec_.gif?x-oss-process=base_webp)
+Optional GitHub OAuth uses `G_CLIENT_ID`, `G_CLIENT_SECRET` and `JWT_SECRET`, with callback `https://YOUR_DOMAIN/api/oauth/github`.
 
-## Contributing
+Docker users can build this version locally with `docker compose up --build`; the compose file does not depend on a pre-published image.
 
-~~Contributions are welcome! Feel free to submit pull requests or create issues for feature requests and bug reports.~~
+## Development notes
 
-The new version is coming soon and we will no longer accept contributions
+- Source registration: `shared/pre-sources.ts`; fetching: `server/sources/`.
+- Regenerate source metadata with `pnpm presource`; generated JSON files are not edited directly.
+- Run tests with `pnpm exec vitest run` and type checks with `pnpm typecheck`.
+- [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/13LSR/TR-HotspotSource/issues)
+- [GitHub source](docs/github.md) · [Products](docs/product-sources.md) · [Community sources](docs/community-sources.md) · [Network troubleshooting](docs/source-network.md)
 
-~~See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines on how to contribute, especially for adding new data sources.~~
+## License and attribution
 
-## License
+This combined version is distributed under [GNU AGPL v3](LICENSE). Copyright (c) 2026 13LSR for this project's changes.
 
-[MIT](./LICENSE) © ourongxing
+NewsNow's original **Copyright (c) 2024 ourongxing** and full [MIT license](licenses/NewsNow-MIT.txt) are preserved. The CSDN and OSChina adapters were imported from [TuTouPower/omni_trends](https://github.com/TuTouPower/omni_trends), whose checked-in LICENSE is AGPL v3 despite an inconsistent MIT label in its README. See [NOTICE.md](NOTICE.md) for provenance and licensing details.
 
-## Sponsorship
-
-If you rely on this service, sponsorship is welcome to help it run for the long term. If you need customization or other help, you can also use the contact method below and include a note.
-
-![](./screenshots/reward.gif)
+The source link in the website footer points to this repository. When deploying a modified version, keep it pointing to the corresponding available source.

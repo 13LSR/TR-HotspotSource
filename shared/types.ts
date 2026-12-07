@@ -60,6 +60,10 @@ export interface Source {
    */
   interval: number
   color: Color
+  /** Maximum stored items; null keeps the full list. Default: 30. */
+  maxItems?: number | null
+  /** Cache a successful empty result, e.g. no recent model launches. */
+  cacheEmpty?: boolean
 
   /**
    * Subtitle 小标题
@@ -84,6 +88,46 @@ export interface Column {
   sources: SourceID[]
 }
 
+export interface OpenRouterRanking {
+  kind: "ranking"
+  provider: string
+  tokens: number
+  /** Fraction of all models' token usage, not only the top 20. */
+  share: number
+  rank: number
+  rankChange: number | "new" | null
+  snapshotAt: number
+  comparedAt: number | null
+}
+
+export interface OpenRouterLatest {
+  kind: "latest"
+  provider: string
+  createdAt: number
+  /** USD per million tokens; null means unavailable or dynamic. */
+  inputPrice: number | null
+  outputPrice: number | null
+}
+
+export interface ProductInfo {
+  platform: "producthunt" | "showhn"
+  description?: string
+  /** Null means the upstream did not supply this statistic. */
+  votes: number | null
+  comments: number | null
+  discussionUrl: string
+}
+
+export interface GithubInfo {
+  owner: string
+  name: string
+  avatar: string
+  /** Null means the upstream did not provide a valid count. */
+  stars: number | null
+  /** GitHub's daily Trending gain, not a rank change or a locally computed delta. */
+  dailyStars: number | null
+}
+
 export interface NewsItem {
   id: string | number // unique
   title: string
@@ -91,6 +135,9 @@ export interface NewsItem {
   mobileUrl?: string
   pubDate?: number | string
   extra?: {
+    github?: GithubInfo
+    product?: ProductInfo
+    openrouter?: OpenRouterRanking | OpenRouterLatest
     hover?: string
     date?: number | string
     info?: false | string

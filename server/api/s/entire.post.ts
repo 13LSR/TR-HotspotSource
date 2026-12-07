@@ -8,12 +8,11 @@ export default defineEventHandler(async (event) => {
     const ids = _?.filter(k => sources[k])
     if (ids?.length && cacheTable) {
       const caches = await cacheTable.getEntire(ids)
-      const now = Date.now()
       return caches.map(cache => ({
         status: "cache",
         id: cache.id,
         items: cache.items,
-        updatedTime: now - cache.updated < sources[cache.id].interval ? now : cache.updated,
+        updatedTime: cache.updated,
       })) as SourceResponse[]
     }
   } catch {

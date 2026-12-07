@@ -10,3 +10,7 @@ dist/
 .env.*
 dev-dist
 *.tsbuildinfo
+.git/
+.dev.vars
+.dev.vars.*
+wrangler.toml

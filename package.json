@@ -1,15 +1,14 @@
 {
-  "name": "newsnow",
+  "name": "tr-hotspotsource",
   "type": "module",
   "version": "0.0.44",
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "author": {
-    "url": "https://github.com/ourongxing/",
-    "email": "orongxing@gmail.com",
-    "name": "ourongxing"
+    "name": "13LSR",
+    "url": "https://github.com/13LSR"
   },
-  "homepage": "https://github.com/ourongxing/newsnow",
+  "homepage": "https://github.com/13LSR/TR-HotspotSource",
   "scripts": {
     "dev": "npm run presource && cross-env NODE_OPTIONS=--use-env-proxy vite dev",
     "build": "npm run presource && vite build",
@@ -21,7 +20,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.app.json",
     "release": "bumpp",
     "prepare": "simple-git-hooks",
-    "log": "wrangler pages deployment tail --project-name newsnow",
+    "log": "wrangler pages deployment tail --project-name tr-hotspotsource",
     "test": "vitest -c vitest.config.ts"
   },
   "dependencies": {
@@ -177,5 +176,24 @@
   },
   "lint-staged": {
     "*": "eslint --fix"
-  }
+  },
+  "description": "基于 NewsNow 扩展的热点聚合站，关注 AI 模型、新产品、开源项目与国内外资讯。",
+  "contributors": [
+    {
+      "name": "ourongxing",
+      "url": "https://github.com/ourongxing"
+    },
+    {
+      "name": "TuTouPower",
+      "url": "https://github.com/TuTouPower"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/13LSR/TR-HotspotSource.git"
+  },
+  "bugs": {
+    "url": "https://github.com/13LSR/TR-HotspotSource/issues"
+  },
+  "license": "AGPL-3.0-only"
 }

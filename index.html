@@ -7,23 +7,22 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- SEO Meta Tags -->
-  <meta name="description" content="NewsNow - 实时新闻聚合阅读器，汇集全球热点新闻，提供优雅的阅读体验" />
-  <meta name="keywords" content="新闻,科技新闻,实时新闻,新闻聚合,NewsNow" />
-  <meta name="author" content="NewsNow" />
+  <meta name="description" content="TR-HotspotSource - 聚合 AI 模型、新产品、开源项目与国内外资讯，追踪开发者关注的热点" />
+  <meta name="keywords" content="新闻,科技新闻,实时新闻,新闻聚合,TR-HotspotSource" />
+  <meta name="author" content="13LSR" />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="NewsNow - 优雅的新闻聚合阅读器" />
-  <meta property="og:description" content="实时新闻聚合阅读器，汇集全球热点新闻，提供优雅的阅读体验" />
+  <meta property="og:title" content="TR-HotspotSource - AI 与科技热点聚合" />
+  <meta property="og:description" content="聚合 AI 模型、新产品、开源项目与国内外资讯，追踪开发者关注的热点" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://newsnow.busiyi.world" />
-  <meta property="og:image" content="https://newsnow.busiyi.world/og-image.png" />
+  <meta property="og:image" content="/og-image.svg" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NewsNow - 优雅的新闻聚合阅读器" />
-  <meta name="twitter:description" content="实时新闻聚合阅读器，汇集全球热点新闻，提供优雅的阅读体验" />
-  <meta name="twitter:image" content="https://newsnow.busiyi.world/og-image.svg" />
+  <meta name="twitter:title" content="TR-HotspotSource - AI 与科技热点聚合" />
+  <meta name="twitter:description" content="聚合 AI 模型、新产品、开源项目与国内外资讯，追踪开发者关注的热点" />
+  <meta name="twitter:image" content="/og-image.svg" />
 
   <meta name="theme-color" content="#3C282B" />
   <link rel="preload" href="/Baloo2-Bold.subset.ttf" as="font" type="font/ttf" crossorigin>
@@ -34,22 +33,12 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "NewsNow",
-      "url": "https://newsnow.busiyi.world",
-      "description": "实时新闻聚合阅读器，汇集全球热点新闻，提供优雅的阅读体验",
+      "name": "TR-HotspotSource",
+      "description": "聚合 AI 模型、新产品、开源项目与国内外资讯，追踪开发者关注的热点"
     }
   </script>
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EL9HHYE5LC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-EL9HHYE5LC');
-  </script>
-
-  <script>
+<script>
     const query = new URLSearchParams(window.location.search)
     if (query.has("login") && query.has("user") && query.has("jwt")) {
       localStorage.setItem("user", query.get("user"))
@@ -57,7 +46,7 @@
       window.history.replaceState({}, document.title, window.location.pathname)
     }
   </script>
-  <title>NewsNow</title>
+  <title>TR-HotspotSource</title>
 </head>
 
 <body>

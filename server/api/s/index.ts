@@ -1,12 +1,16 @@
+import { createError, defineEventHandler, getQuery } from "h3"
+import { sources } from "@shared/sources"
+import { TTL } from "@shared/consts"
 import type { SourceID, SourceResponse } from "@shared/types"
+import { logger } from "#/utils/logger"
 import { getters } from "#/getters"
 import { getCacheTable } from "#/database/cache"
 import type { CacheInfo } from "#/types"
 
 const info = {
-  LICENCE: "MIT",
-  Github: "https://github.com/ourongxing/newsnow",
-  Sponsorship: "If you rely on this service, sponsorship is welcome to help it run for the long term. Scan the QR code https://raw.githubusercontent.com/ourongxing/newsnow/main/screenshots/reward.gif",
+  LICENCE: "AGPL-3.0-only",
+  Github: "https://github.com/13LSR/TR-HotspotSource",
+  Attribution: "https://github.com/13LSR/TR-HotspotSource/blob/main/NOTICE.md",
 }
 
 export default defineEventHandler(async (event): Promise<SourceResponse> => {
@@ -36,7 +40,7 @@ export default defineEventHandler(async (event): Promise<SourceResponse> => {
           return {
             status: "success",
             id,
-            updatedTime: now,
+            updatedTime: cache.updated,
             items: cache.items,
             info,
           }
@@ -64,8 +68,10 @@ export default defineEventHandler(async (event): Promise<SourceResponse> => {
     }
 
     try {
-      const newData = (await getters[id]()).slice(0, 30)
-      if (cacheTable && newData.length) {
+      const items = await getters[id]()
+      const maxItems = sources[id].maxItems
+      const newData = maxItems === null ? items : items.slice(0, maxItems ?? 30)
+      if (cacheTable && (newData.length || sources[id].cacheEmpty)) {
         if (event.context.waitUntil) event.context.waitUntil(cacheTable.set(id, newData))
         else await cacheTable.set(id, newData)
       }

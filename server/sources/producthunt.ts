@@ -2,12 +2,15 @@ import process from "node:process"
 import dayjs from "dayjs/esm"
 import timezonePlugin from "dayjs/esm/plugin/timezone"
 import utcPlugin from "dayjs/esm/plugin/utc"
-import type { NewsItem } from "@shared/types"
+import { parseProductHuntAPI, parseProductHuntFeed } from "./producthunt/adapter"
+import type { ProductHuntResponse } from "./producthunt/adapter"
 
 dayjs.extend(utcPlugin)
 dayjs.extend(timezonePlugin)
 
-const feed = defineRSSSource("https://www.producthunt.com/feed")
+async function feed() {
+  return parseProductHuntFeed(await myFetch<string, "text">("https://www.producthunt.com/feed", { responseType: "text", retry: 1 }))
+}
 
 export default defineSource(async () => {
   const apiToken = process.env.PRODUCTHUNT_API_TOKEN
@@ -23,8 +26,9 @@ export default defineSource(async () => {
             name
             tagline
             votesCount
+            commentsCount
+            createdAt
             url
-            slug
           }
         }
       }
@@ -32,7 +36,7 @@ export default defineSource(async () => {
   `
 
   try {
-    const response: any = await myFetch("https://api.producthunt.com/v2/api/graphql", {
+    const response = await myFetch<ProductHuntResponse>("https://api.producthunt.com/v2/api/graphql", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiToken}`,
@@ -42,21 +46,7 @@ export default defineSource(async () => {
       body: JSON.stringify({ query, variables: { postedAfter } }),
     })
 
-    const posts = response?.data?.posts?.edges || []
-    const news: NewsItem[] = posts.map((edge: any) => {
-      const post = edge.node
-      return {
-        id: post.id,
-        title: post.name,
-        url: post.url || `https://www.producthunt.com/posts/${post.slug}`,
-        extra: {
-          info: ` △︎ ${post.votesCount || 0}`,
-          hover: post.tagline,
-        },
-      }
-    }).filter((post: NewsItem) => post.id && post.title)
-
-    return news.length ? news : feed()
+    return parseProductHuntAPI(response)
   } catch {
     return feed()
   }

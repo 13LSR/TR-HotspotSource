@@ -1,10 +1,10 @@
-# Contributing to NewsNow
+# Contributing to TR-HotspotSource
 
-Thank you for considering contributing to NewsNow! This document provides guidelines and instructions for contributing to the project.
+Thank you for considering contributing to TR-HotspotSource! This document provides guidelines and instructions for contributing to the project.
 
 ## Adding a New Source
 
-NewsNow is built to be easily extensible with new sources. Here's a step-by-step guide on how to add a new source:
+TR-HotspotSource is built to be easily extensible with new sources. Here's a step-by-step guide on how to add a new source:
 
 ### 1. Create a Feature Branch
 
@@ -201,4 +201,4 @@ Please follow the existing code style in the project. The project uses TypeScrip
 
 ## License
 
-By contributing to this project, you agree that your contributions will be licensed under the project's license.
+By contributing to this project, you agree that your contributions will be licensed under the project's GNU AGPL v3 license. Preserve the original MIT notices on NewsNow-derived code and document imported source provenance in NOTICE.md.

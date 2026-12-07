@@ -4,6 +4,7 @@ import { typeSafeObjectFromEntries } from "./type.util"
 import type { OriginSource, Source, SourceID } from "./types"
 
 const Time = {
+  Day: 24 * 60 * 60 * 1000,
   Test: 1,
   Realtime: 2 * 60 * 1000,
   Fast: 5 * 60 * 1000,
@@ -13,6 +14,31 @@ const Time = {
 }
 
 export const originSources = {
+  "openrouter": {
+    name: "OpenRouter",
+    color: "violet",
+    column: "tech",
+    home: "https://openrouter.ai/",
+    sub: {
+      ranking: {
+        title: "模型排名",
+        type: "hottest",
+        interval: Time.Day,
+        maxItems: 20,
+        home: "https://openrouter.ai/rankings",
+        desc: "OpenRouter 日榜：按真实 token 用量排名（不含 BYOK），每 24 小时按访问刷新。支持模型榜和提供商汇总。",
+      },
+      latest: {
+        title: "模型上线",
+        type: "realtime",
+        interval: Time.Slow,
+        maxItems: null,
+        cacheEmpty: true,
+        home: "https://openrouter.ai/models?order=newest",
+        desc: "最近 72 小时在 OpenRouter 上架的模型，展示输入、输出价格及上架日期。每小时按访问刷新。",
+      },
+    },
+  },
   "v2ex": {
     name: "V2EX",
     color: "slate",
@@ -275,21 +301,54 @@ export const originSources = {
     type: "hottest",
     home: "https://news.ycombinator.com/",
   },
+  "showhn": {
+    name: "Show HN",
+    title: "热门新产品",
+    desc: "Hacker News Show HN 热门页，按官网热度顺序展示，赞数为 points。",
+    color: "orange",
+    column: "tech",
+    type: "hottest",
+    home: "https://news.ycombinator.com/show",
+    interval: Time.Common,
+  },
+  "csdn": {
+    name: "CSDN",
+    type: "hottest",
+    column: "tech",
+    color: "red",
+    home: "https://www.csdn.net",
+    desc: "CSDN 博客热榜，展示文章标题、作者和热度。",
+    interval: Time.Common,
+  },
+  "oschina": {
+    name: "开源中国",
+    type: "realtime",
+    column: "tech",
+    color: "red",
+    home: "https://www.oschina.net",
+    desc: "通过 Google News RSS 聚合开源中国资讯，点击前往聚合链接。",
+    interval: Time.Common,
+  },
   "producthunt": {
     name: "Product Hunt",
+    title: "热门产品",
+    desc: "官方 API 今日热门产品；未配置 Token 时使用 RSS，赞数和评论数不可用。",
+    interval: Time.Common,
     color: "red",
     column: "tech",
     type: "hottest",
     home: "https://www.producthunt.com/",
   },
   "github": {
-    name: "Github",
+    name: "GitHub",
     color: "gray",
     home: "https://github.com/",
     column: "tech",
     sub: {
       "trending-today": {
-        title: "Today",
+        title: "今日热榜",
+        desc: "GitHub Trending 日榜，展示仓库简介、作者头像、总 Star 和今日新增 Star。",
+        home: "https://github.com/trending?since=daily",
         type: "hottest",
       },
     },
@@ -515,6 +574,8 @@ export function genSources() {
       home: source.home,
       color: source.color ?? "primary",
       interval: source.interval ?? Time.Default,
+      maxItems: source.maxItems,
+      cacheEmpty: source.cacheEmpty,
     }
     if (source.sub && Object.keys(source.sub).length) {
       Object.entries(source.sub).forEach(([subId, subSource], i) => {

@@ -1,115 +1,69 @@
-![](./public/og-image.png)
+# TR-HotspotSource
 
-[English](./README.md) | 简体中文 | [日本語](README.ja-JP.md)
+简体中文 | [English](README.md) | [日本語](README.ja-JP.md)
 
-***优雅地阅读实时热门新闻***
+由 [13LSR](https://github.com/13LSR) 维护，基于 [NewsNow](https://github.com/ourongxing/newsnow) 扩展的热点聚合站。集中查看 AI 模型热度、新产品、开源项目以及国内外资讯。
 
-> [!NOTE]
-> NewsNext（下一代 NewsNow）即将到来，快加入 [等待名单](https://tally.so/r/lbxxbo) 吧。
+![TR-HotspotSource](public/og-image.svg)
 
-## 功能特性
-- 优雅的阅读界面设计，实时获取最新热点新闻
-- 支持 GitHub 登录及数据同步
-- 默认缓存时长为 30 分钟，登录用户可强制刷新获取最新数据
-- 根据内容源更新频率动态调整抓取间隔（最快每 2 分钟），避免频繁抓取导致 IP 被封禁
-- 支持 MCP server
+## 数据源与功能
 
-```json
-{
-  "mcpServers": {
-    "newsnow": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "newsnow-mcp-server"
-      ],
-      "env": {
-        "BASE_URL": "https://newsnow.busiyi.world"
-      }
-    }
-  }
-}
-```
+| 栏目 | 展示内容 |
+| --- | --- |
+| OpenRouter 模型排名 | 按每日 token 用量排序的前 20 名，包含用量、份额、名次变化与开发方；支持前 20 名内按开发方汇总 |
+| OpenRouter 模型上线 | 最近 72 小时上架的模型、输入/输出价格和上架日期 |
+| Show HN | 热门新产品、得分、评论数与发布日期 |
+| Product Hunt | 产品名称、赞数、评论数与发布日期，需要 Developer Token |
+| GitHub Trending | 仓库作者头像、总 Star 与今日新增 Star |
+| CSDN / 开源中国 | CSDN 热榜、通过 Google News RSS 聚合的开源中国资讯 |
 
-你可以将 `BASE_URL` 修改为你的域名。
+保留 NewsNow 的多来源阅读、搜索、自定义栏目、PWA 与可选 GitHub 登录。来源可用性取决于部署环境网络及上游服务。OpenRouter 份额为前 20 名内部份额，「提供商」汇总按模型开发方统计，具体口径见 [OpenRouter 说明](docs/openrouter.md)。
 
-## 部署指南
+## 本地运行
 
-### 基础部署
-无需登录和缓存功能时，可直接部署至 Cloudflare Pages 或 Vercel：
-1. Fork 本仓库
-2. 导入至目标平台
+建议使用 Node.js 24，pnpm 版本以 `package.json` 为准。
 
-### Cloudflare Pages 配置
-- 构建命令：`pnpm run build`
-- 输出目录：`dist/output/public`
-
-### GitHub OAuth 配置
-1. [创建 GitHub App](https://github.com/settings/applications/new)
-2. 无需特殊权限
-3. 回调 URL 设置为：`https://your-domain.com/api/oauth/github`（替换 your-domain 为实际域名）
-4. 获取 Client ID 和 Client Secret
-
-### 环境变量配置
-参考 `example.env.server` 文件，本地运行时重命名为 `.env.server` 并填写以下配置：
-
-```env
-# Github Clien ID
-G_CLIENT_ID=
-# Github Clien Secret
-G_CLIENT_SECRET=
-# JWT Secret, 通常就用 Clien Secret
-JWT_SECRET=
-# 初始化数据库, 首次运行必须设置为 true，之后可以将其关闭
-INIT_TABLE=true
-# 是否启用缓存
-ENABLE_CACHE=true
-```
-
-### 数据库支持
-本项目主推 Cloudflare Pages 以及 Docker 部署， Vercel 需要你自行搞定数据库，其他支持的数据库可以查看 https://db0.unjs.io/connectors 。
-
-1. 在 Cloudflare Worker 控制面板创建 D1 数据库
-2. 在 `wrangler.toml` 中配置 `database_id` 和 `database_name`
-3. 若无 `wrangler.toml` ，可将 `example.wrangler.toml` 重命名并修改配置
-4. 重新部署生效
-
-### Docker 部署
-对于 Docker 部署，只需要项目根目录 `docker-compose.yaml` 文件，同一目录下执行
-```
-docker compose up
-```
-同样可以通过 `docker-compose.yaml` 配置环境变量。
-
-## 开发
-> [!Note]
-> 需要 Node.js >= 20
-
-```bash
+```sh
 corepack enable
-pnpm i
+pnpm install --frozen-lockfile
+```
+
+将 `example.env.server` 复制为 `.env.server`，按需填写服务端配置，然后运行：
+
+```sh
 pnpm dev
 ```
 
-你可能想要添加数据源，请关注 `shared/sources` `server/sources`，项目类型完备，结构简单，请自行探索。
+本地 Cloudflare 预览使用 `.dev.vars` 存放 `PRODUCTHUNT_API_TOKEN` 等密钥，执行 `pnpm preview`。上述本地配置已加入 Git 忽略，不应写入前端或提交到仓库。Product Hunt 配置见 [产品数据源说明](docs/product-sources.md)。
 
-## 路线图
-- 添加 **多语言支持**（英语、中文，更多语言即将推出）
-- 改进 **个性化选项**（基于分类的新闻、保存的偏好设置）
-- 扩展 **数据源** 以涵盖多种语言的全球新闻
+## 部署到 Cloudflare Pages + D1
 
-## 贡献指南
-~~欢迎贡献代码！您可以提交 pull request 或创建 issue 来提出功能请求和报告 bug~~
+项目使用 Pages 托管静态页面、API 函数抓取数据、D1 保存缓存，可按 Free 计划部署；实际用量取决于访问量、抓取频率及来源可用性。
 
-新版即将到来，当前版本将不再接受贡献。
+1. 在 Pages 中连接本仓库。构建命令为 `pnpm run build`，输出目录为 `dist/output/public`；构建变量设置 `CF_PAGES=1`、`NODE_VERSION=24`。
+2. 创建 D1 数据库，绑定名必须为 **`NEWSNOW_DB`**。分别检查生产和预览环境的绑定。
+3. 开启 `nodejs_compat` 兼容标志，设置运行时变量 `ENABLE_CACHE=true`、`INIT_TABLE=true`。
+4. 使用 Product Hunt 时，在 Pages 设置中添加密钥 `PRODUCTHUNT_API_TOKEN`。本地 `.dev.vars` 不会自动同步到云端。
+5. 初始化所需表后，可将 `INIT_TABLE` 改为 `false`；如需 GitHub 登录，先完成用户表初始化。
 
-## License
+通过 Wrangler 部署时，将 `example.wrangler.toml` 复制为 `wrangler.toml`，填写真实数据库 ID。完整说明见 [Cloudflare 与 OpenRouter](docs/openrouter.md)。本仓库尚未配置上线域名，部署后请补充本站 canonical URL、社交分享图的绝对地址和 sitemap。
 
-[MIT](./LICENSE) © ourongxing
+GitHub OAuth 登录为可选功能，需配置 `G_CLIENT_ID`、`G_CLIENT_SECRET`、`JWT_SECRET`，回调地址为 `https://你的域名/api/oauth/github`。
 
-## 赞赏
-如果你依赖本服务，欢迎赞助以帮助它长期运行。如果需要定制或者其他帮助，也可以下列方式联系备注。
+如使用 Docker，可执行 `docker compose up --build` 从当前代码构建。
 
-![](./screenshots/reward.gif)
+## 开发与维护
 
-<a href="https://hellogithub.com/repository/c2978695e74a423189e9ca2543ab3b36" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=c2978695e74a423189e9ca2543ab3b36&claim_uid=SMJiFwlsKCkWf89&theme=small" alt="Featured｜HelloGitHub" /></a>
+- 数据源注册位于 `shared/pre-sources.ts`，抓取实现位于 `server/sources/`。
+- 修改注册后执行 `pnpm presource`，自动生成来源 JSON 和搜索信息。
+- 单元测试：`pnpm exec vitest run`；类型检查：`pnpm typecheck`。
+- [贡献指南](CONTRIBUTING.md) · [问题反馈](https://github.com/13LSR/TR-HotspotSource/issues)
+- [GitHub 热榜](docs/github.md) · [产品栏目](docs/product-sources.md) · [CSDN 与开源中国](docs/community-sources.md) · [抓取超时排查](docs/source-network.md)
+
+## 许可证与致谢
+
+当前组合版本以 [GNU AGPL v3](LICENSE) 发布。TR-HotspotSource 的修改署名为 **Copyright (c) 2026 13LSR**。
+
+保留 NewsNow 原作者 **Copyright (c) 2024 ourongxing** 及其完整 [MIT 许可证](licenses/NewsNow-MIT.txt)。CSDN、开源中国实现迁自 [TuTouPower/omni_trends](https://github.com/TuTouPower/omni_trends)；其 README 标注 MIT，但实际 LICENSE 文件为 AGPL v3，本项目按该许可证文件处理。来源与详细说明见 [NOTICE.md](NOTICE.md)。
+
+页面底部提供当前版本的源代码入口。部署修改版时，应让该入口指向对应版本可获取的源代码。

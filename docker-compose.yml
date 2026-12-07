@@ -1,7 +1,8 @@
 services:
   newsnow:
-    image: ghcr.io/ourongxing/newsnow:latest
-    container_name: newsnow
+    build: .
+    image: tr-hotspotsource:local
+    container_name: tr-hotspotsource
     ports:
       - '4444:4444'
     volumes:

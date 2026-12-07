@@ -4,6 +4,9 @@ import { AnimatePresence, motion, useInView } from "framer-motion"
 import { useWindowSize } from "react-use"
 import { forwardRef, useImperativeHandle } from "react"
 import { OverlayScrollbar } from "../common/overlay-scrollbar"
+import { OpenRouterList } from "./openrouter"
+import { ProductList } from "./products"
+import { GithubList } from "./github"
 import { safeParseString } from "~/utils"
 
 export interface ItemsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -63,7 +66,7 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
         const jwt = safeParseString(localStorage.getItem("jwt"))
         if (jwt) headers.Authorization = `Bearer ${jwt}`
         refetchSources.delete(id)
-      } else if (cacheSources.has(id)) {
+      } else if (cacheSources.has(id) && Date.now() - Number(cacheSources.get(id)!.updatedTime) < sources[id].interval) {
         // wait animation
         await delay(200)
         return cacheSources.get(id)
@@ -163,7 +166,13 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
         defer
       >
         <div className={$("transition-opacity-500", isFetching && "op-20")}>
-          {!!data?.items?.length && (sources[id].type === "hottest" ? <NewsListHot items={data.items} /> : <NewsListTimeLine items={data.items} />)}
+          {data && (id === "openrouter-ranking" || id === "openrouter-latest")
+            ? <OpenRouterList id={id} data={data} />
+            : data && (id === "producthunt" || id === "showhn")
+              ? <ProductList id={id} items={data.items} />
+              : data && (id === "github" || id === "github-trending-today")
+                ? <GithubList items={data.items} updatedTime={data.updatedTime} />
+                : !!data?.items?.length && (sources[id].type === "hottest" ? <NewsListHot items={data.items} /> : <NewsListTimeLine items={data.items} />)}
         </div>
       </OverlayScrollbar>
     </>
