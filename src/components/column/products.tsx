@@ -1,5 +1,7 @@
 import type { NewsItem } from "@shared/types"
+import { TranslationToolbar } from "./translation"
 import { useRelativeTime } from "~/hooks/useRelativeTime"
+import { useSourceTranslation } from "~/hooks/useSourceTranslation"
 
 const dateFormat = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai",
@@ -32,12 +34,14 @@ function ProductDate({ value }: { value?: string | number }) {
 }
 
 export function ProductList({ id, items }: { id: "producthunt" | "showhn", items: NewsItem[] }) {
+  const translation = useSourceTranslation(id, items)
   const incomplete = id === "producthunt" && items.some(item => item.extra?.product?.votes == null || item.extra?.product?.comments == null)
   return (
     <div>
+      <TranslationToolbar {...translation} />
       {incomplete && <p className="text-xs op-60 px-2 pb-3">当前数据未提供完整赞数或评论数，暂无的统计以「—」显示。</p>}
       <ol className="flex flex-col">
-        {items.map(item => <ProductRow key={item.id} id={id} item={item} />)}
+        {translation.items.map(item => <ProductRow key={item.id} id={id} item={item} />)}
       </ol>
     </div>
   )

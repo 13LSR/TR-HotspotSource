@@ -15,6 +15,7 @@ A news and developer-trends dashboard maintained by [13LSR](https://github.com/1
 | Show HN | Popular new products, points, comments and publication dates |
 | Product Hunt | Product names, votes, comments and launch dates; requires a Developer Token |
 | GitHub Trending | Owner avatars, total stars and stars gained today |
+| Chinese translation | Index-Translate for Show HN, Product Hunt and GitHub, with D1 translation caching and an original-text toggle |
 | CSDN / OSChina | CSDN hot articles and OSChina news aggregated through Google News RSS |
 
 Also retains the upstream source catalog, search, customizable columns, PWA support and optional GitHub login. Actual source availability depends on the deployment network and upstream responses. OpenRouter ranking share covers the top 20 only; provider grouping means model developers. See [statistical definitions](docs/openrouter.md).
@@ -36,6 +37,8 @@ pnpm dev
 
 For local Cloudflare preview, put secrets such as `PRODUCTHUNT_API_TOKEN` in `.dev.vars` and run `pnpm preview`. These local configuration files are ignored by Git. Never put tokens in frontend code or commit them. See [product source configuration](docs/product-sources.md).
 
+To enable Chinese translation, set `TRANSLATION_ENABLED=true` and keep `ENABLE_CACHE=true` in the local configuration file used by your server. Keep `INIT_TABLE=true` on first use to create the translation tables. The defaults allow up to 200 API attempts and 100000 source characters per day. See the [translation setup and verification guide (Chinese)](docs/translation.md).
+
 ## Cloudflare Pages + D1
 
 The project is configured for Pages static assets plus API functions and a D1 cache. It is intended for use within the Free plan; traffic and upstream access determine actual resource usage.
@@ -44,7 +47,8 @@ The project is configured for Pages static assets plus API functions and a D1 ca
 2. Create a D1 database and bind it as **`NEWSNOW_DB`**. Configure production and preview bindings separately.
 3. Enable the `nodejs_compat` compatibility flag. Set runtime variables `ENABLE_CACHE=true` and `INIT_TABLE=true`.
 4. To enable Product Hunt, add the secret `PRODUCTHUNT_API_TOKEN` in Pages settings. Local `.dev.vars` is not uploaded to Cloudflare.
-5. After initializing the required tables, `INIT_TABLE` can be set to `false`. If you enable GitHub login, initialize the user tables before disabling it.
+5. For Chinese translation, set the runtime variable `TRANSLATION_ENABLED=true` and configure the model endpoint and daily budgets using the [translation guide](docs/translation.md). Existing deployments must also temporarily enable `INIT_TABLE=true` and open a supported source in Chinese mode to initialize the three new tables.
+6. After confirming the required tables exist, `INIT_TABLE` can be set to `false`. If you enable GitHub login, initialize the user tables before disabling it.
 
 For CLI deployments, copy `example.wrangler.toml` to `wrangler.toml` and fill in your database ID. Detailed instructions: [Cloudflare and OpenRouter](docs/openrouter.md). No live deployment domain is configured in this repository yet; set your own canonical URL, absolute social-preview image URL and sitemap when deploying.
 
@@ -59,6 +63,7 @@ Docker users can build this version locally with `docker compose up --build`; th
 - Run tests with `pnpm exec vitest run` and type checks with `pnpm typecheck`.
 - [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/13LSR/TR-HotspotSource/issues)
 - [GitHub source](docs/github.md) · [Products](docs/product-sources.md) · [Community sources](docs/community-sources.md) · [Network troubleshooting](docs/source-network.md)
+- [Chinese translation (Index-Translate)](docs/translation.md)
 
 ## License and attribution
 

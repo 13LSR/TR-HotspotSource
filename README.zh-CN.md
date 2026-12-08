@@ -15,6 +15,7 @@
 | Show HN | 热门新产品、得分、评论数与发布日期 |
 | Product Hunt | 产品名称、赞数、评论数与发布日期，需要 Developer Token |
 | GitHub Trending | 仓库作者头像、总 Star 与今日新增 Star |
+| 中文翻译 | Show HN、Product Hunt、GitHub 支持 Index-Translate 翻译、D1 译文缓存与原文切换 |
 | CSDN / 开源中国 | CSDN 热榜、通过 Google News RSS 聚合的开源中国资讯 |
 
 保留 NewsNow 的多来源阅读、搜索、自定义栏目、PWA 与可选 GitHub 登录。来源可用性取决于部署环境网络及上游服务。OpenRouter 份额为前 20 名内部份额，「提供商」汇总按模型开发方统计，具体口径见 [OpenRouter 说明](docs/openrouter.md)。
@@ -36,6 +37,8 @@ pnpm dev
 
 本地 Cloudflare 预览使用 `.dev.vars` 存放 `PRODUCTHUNT_API_TOKEN` 等密钥，执行 `pnpm preview`。上述本地配置已加入 Git 忽略，不应写入前端或提交到仓库。Product Hunt 配置见 [产品数据源说明](docs/product-sources.md)。
 
+如需中文翻译，在所用的本地配置文件中设置 `TRANSLATION_ENABLED=true`，同时保持 `ENABLE_CACHE=true`。首次启用需要 `INIT_TABLE=true` 创建翻译缓存表。默认每天最多调用 200 次、处理 100000 个原文字符；完整配置与验收步骤见 [中文翻译说明](docs/translation.md)。
+
 ## 部署到 Cloudflare Pages + D1
 
 项目使用 Pages 托管静态页面、API 函数抓取数据、D1 保存缓存，可按 Free 计划部署；实际用量取决于访问量、抓取频率及来源可用性。
@@ -44,7 +47,8 @@ pnpm dev
 2. 创建 D1 数据库，绑定名必须为 **`NEWSNOW_DB`**。分别检查生产和预览环境的绑定。
 3. 开启 `nodejs_compat` 兼容标志，设置运行时变量 `ENABLE_CACHE=true`、`INIT_TABLE=true`。
 4. 使用 Product Hunt 时，在 Pages 设置中添加密钥 `PRODUCTHUNT_API_TOKEN`。本地 `.dev.vars` 不会自动同步到云端。
-5. 初始化所需表后，可将 `INIT_TABLE` 改为 `false`；如需 GitHub 登录，先完成用户表初始化。
+5. 使用中文翻译时，添加运行时变量 `TRANSLATION_ENABLED=true`，并按 [翻译配置](docs/translation.md) 设置模型接口与每日预算。已有部署升级后也需要临时开启 `INIT_TABLE=true`，访问支持翻译的栏目以初始化新增的三张表。
+6. 确认所需表已创建后，可将 `INIT_TABLE` 改为 `false`；如需 GitHub 登录，先完成用户表初始化。
 
 通过 Wrangler 部署时，将 `example.wrangler.toml` 复制为 `wrangler.toml`，填写真实数据库 ID。完整说明见 [Cloudflare 与 OpenRouter](docs/openrouter.md)。本仓库尚未配置上线域名，部署后请补充本站 canonical URL、社交分享图的绝对地址和 sitemap。
 
@@ -59,6 +63,7 @@ GitHub OAuth 登录为可选功能，需配置 `G_CLIENT_ID`、`G_CLIENT_SECRET`
 - 单元测试：`pnpm exec vitest run`；类型检查：`pnpm typecheck`。
 - [贡献指南](CONTRIBUTING.md) · [问题反馈](https://github.com/13LSR/TR-HotspotSource/issues)
 - [GitHub 热榜](docs/github.md) · [产品栏目](docs/product-sources.md) · [CSDN 与开源中国](docs/community-sources.md) · [抓取超时排查](docs/source-network.md)
+- [中文翻译（Index-Translate）](docs/translation.md)
 
 ## 许可证与致谢
 

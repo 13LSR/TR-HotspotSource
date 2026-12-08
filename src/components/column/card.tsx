@@ -171,7 +171,7 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
             : data && (id === "producthunt" || id === "showhn")
               ? <ProductList id={id} items={data.items} />
               : data && (id === "github" || id === "github-trending-today")
-                ? <GithubList items={data.items} updatedTime={data.updatedTime} />
+                ? <GithubList id={id} items={data.items} updatedTime={data.updatedTime} />
                 : !!data?.items?.length && (sources[id].type === "hottest" ? <NewsListHot items={data.items} /> : <NewsListTimeLine items={data.items} />)}
         </div>
       </OverlayScrollbar>
