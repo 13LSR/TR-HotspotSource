@@ -128,6 +128,14 @@ export interface GithubInfo {
   dailyStars: number | null
 }
 
+export interface CommunityInfo {
+  name: string
+  handle: string
+  avatar?: string
+  likes: number | null
+  reposts: number | null
+}
+
 export interface NewsItem {
   id: string | number // unique
   title: string
@@ -135,6 +143,7 @@ export interface NewsItem {
   mobileUrl?: string
   pubDate?: number | string
   extra?: {
+    community?: CommunityInfo
     github?: GithubInfo
     product?: ProductInfo
     openrouter?: OpenRouterRanking | OpenRouterLatest

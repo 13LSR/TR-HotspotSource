@@ -1,11 +1,12 @@
 import type { AllSourceID } from "@shared/types"
 import defu from "defu"
-import type { RSSHubOption, RSSHubInfo as RSSHubResponse, SourceGetter, SourceOption } from "#/types"
+import type { ManagedSourceGetter, RSSHubOption, RSSHubInfo as RSSHubResponse, SourceGetter, SourceOption } from "#/types"
 
 type R = Partial<Record<AllSourceID, SourceGetter>>
 export function defineSource(source: SourceGetter): SourceGetter
 export function defineSource(source: R): R
-export function defineSource(source: SourceGetter | R): SourceGetter | R {
+export function defineSource(source: ManagedSourceGetter): ManagedSourceGetter
+export function defineSource(source: SourceGetter | ManagedSourceGetter | R): SourceGetter | ManagedSourceGetter | R {
   return source
 }
 

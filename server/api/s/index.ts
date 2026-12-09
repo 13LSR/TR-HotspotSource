@@ -32,7 +32,7 @@ export default defineEventHandler(async (event): Promise<SourceResponse> => {
     let cache: CacheInfo | undefined
     if (cacheTable) {
       cache = await cacheTable.get(id)
-      if (cache) {
+      if (cache && id !== "community") {
       // if (cache) {
         // interval 刷新间隔，对于缓存失效也要执行的。本质上表示本来内容更新就很慢，这个间隔内可能内容压根不会更新。
         // 默认 10 分钟，是低于 TTL 的，但部分 Source 的更新间隔会超过 TTL，甚至有的一天更新一次。
@@ -68,20 +68,23 @@ export default defineEventHandler(async (event): Promise<SourceResponse> => {
     }
 
     try {
-      const items = await getters[id]()
+      const result = await getters[id]()
+      const items = Array.isArray(result) ? result : result.items
+      const updatedTime = Array.isArray(result) ? now : result.updatedTime
+      const sourceInfo = Array.isArray(result) ? info : { ...info, ...result.info }
       const maxItems = sources[id].maxItems
       const newData = maxItems === null ? items : items.slice(0, maxItems ?? 30)
-      if (cacheTable && (newData.length || sources[id].cacheEmpty)) {
-        if (event.context.waitUntil) event.context.waitUntil(cacheTable.set(id, newData))
-        else await cacheTable.set(id, newData)
+      if (cacheTable && updatedTime > 0 && updatedTime !== cache?.updated && (newData.length || sources[id].cacheEmpty || id === "community")) {
+        if (event.context.waitUntil) event.context.waitUntil(cacheTable.set(id, newData, updatedTime))
+        else await cacheTable.set(id, newData, updatedTime)
       }
       logger.success(`fetch ${id} latest`)
       return {
         status: "success",
         id,
-        updatedTime: now,
+        updatedTime,
         items: newData,
-        info,
+        info: sourceInfo,
       }
     } catch (e) {
       if (cache!) {
@@ -90,7 +93,7 @@ export default defineEventHandler(async (event): Promise<SourceResponse> => {
           id,
           updatedTime: cache.updated,
           items: cache.items,
-          info,
+          info: id === "community" ? { ...info, community: { message: "暂时无法读取采集状态，正在显示上次成功抓取的缓存。" } } : info,
         }
       } else {
         throw e

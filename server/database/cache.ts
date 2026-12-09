@@ -20,8 +20,7 @@ export class Cache {
     logger.success(`init cache table`)
   }
 
-  async set(key: string, value: NewsItem[]) {
-    const now = Date.now()
+  async set(key: string, value: NewsItem[], now = Date.now()) {
     await this.db.prepare(
       `INSERT OR REPLACE INTO cache (id, data, updated) VALUES (?, ?, ?)`,
     ).run(key, JSON.stringify(value), now)

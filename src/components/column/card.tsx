@@ -7,6 +7,7 @@ import { OverlayScrollbar } from "../common/overlay-scrollbar"
 import { OpenRouterList } from "./openrouter"
 import { ProductList } from "./products"
 import { GithubList } from "./github"
+import { CommunityList } from "./community"
 import { safeParseString } from "~/utils"
 
 export interface ItemsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -66,7 +67,7 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
         const jwt = safeParseString(localStorage.getItem("jwt"))
         if (jwt) headers.Authorization = `Bearer ${jwt}`
         refetchSources.delete(id)
-      } else if (cacheSources.has(id) && Date.now() - Number(cacheSources.get(id)!.updatedTime) < sources[id].interval) {
+      } else if (id !== "community" && cacheSources.has(id) && Date.now() - Number(cacheSources.get(id)!.updatedTime) < sources[id].interval) {
         // wait animation
         await delay(200)
         return cacheSources.get(id)
@@ -99,6 +100,10 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
     },
     placeholderData: prev => prev,
     staleTime: Infinity,
+    refetchIntervalInBackground: false,
+    refetchInterval: q => id === "community" && q.state.dataUpdateCount < 20
+      ? q.state.data?.info?.community?.retryAfterMs || false
+      : false,
     refetchOnMount: false,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
@@ -130,7 +135,7 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
               </span>
               {sources[id]?.title && <span className={$("text-sm", `color-${sources[id].color} bg-base op-80 bg-op-50! px-1 rounded`)}>{sources[id].title}</span>}
             </span>
-            <span className="text-xs op-70"><UpdatedTime isError={isError} updatedTime={data?.updatedTime} /></span>
+            <span className="text-xs op-70">{id === "community" && data?.updatedTime === 0 ? "尚未更新" : <UpdatedTime isError={isError} updatedTime={data?.updatedTime} />}</span>
           </span>
         </div>
         <div className={$("flex gap-2 text-lg", `color-${sources[id].color}`)}>
@@ -166,13 +171,16 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
         defer
       >
         <div className={$("transition-opacity-500", isFetching && "op-20")}>
-          {data && (id === "openrouter-ranking" || id === "openrouter-latest")
-            ? <OpenRouterList id={id} data={data} />
-            : data && (id === "producthunt" || id === "showhn")
-              ? <ProductList id={id} items={data.items} />
-              : data && (id === "github" || id === "github-trending-today")
-                ? <GithubList id={id} items={data.items} updatedTime={data.updatedTime} />
-                : !!data?.items?.length && (sources[id].type === "hottest" ? <NewsListHot items={data.items} /> : <NewsListTimeLine items={data.items} />)}
+          {id === "community" && isError && <p className="text-sm p-2 op-70">社区音量暂不可用，请检查服务端配置与 D1 绑定后刷新。</p>}
+          {data && id === "community"
+            ? <CommunityList data={data} />
+            : data && (id === "openrouter-ranking" || id === "openrouter-latest")
+              ? <OpenRouterList id={id} data={data} />
+              : data && (id === "producthunt" || id === "showhn")
+                ? <ProductList id={id} items={data.items} />
+                : data && (id === "github" || id === "github-trending-today")
+                  ? <GithubList id={id} items={data.items} updatedTime={data.updatedTime} />
+                  : !!data?.items?.length && (sources[id].type === "hottest" ? <NewsListHot items={data.items} /> : <NewsListTimeLine items={data.items} />)}
         </div>
       </OverlayScrollbar>
     </>

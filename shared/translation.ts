@@ -1,6 +1,7 @@
+import { COMMUNITY_POST_LIMIT } from "./community"
 import type { NewsItem } from "./types"
 
-export type TranslationSource = "showhn" | "producthunt" | "github" | "github-trending-today"
+export type TranslationSource = "showhn" | "producthunt" | "github" | "github-trending-today" | "community"
 export type TranslationField = "title" | "description"
 export interface TranslationText {
   itemId: string
@@ -17,12 +18,12 @@ export interface TranslationResponse {
 }
 
 export function isTranslationSource(value: unknown): value is TranslationSource {
-  return typeof value === "string" && ["showhn", "producthunt", "github", "github-trending-today"].includes(value)
+  return typeof value === "string" && ["showhn", "producthunt", "github", "github-trending-today", "community"].includes(value)
 }
 
 /** Counts, dates and ranks deliberately never enter the translation identity. */
 export function translationTexts(source: TranslationSource, items: NewsItem[]): TranslationText[] {
-  return items.slice(0, 30).flatMap((item) => {
+  return items.slice(0, source === "community" ? COMMUNITY_POST_LIMIT : 30).flatMap((item) => {
     const texts: TranslationText[] = []
     const description = item.extra?.product?.description || item.extra?.hover
     const add = (field: TranslationField, original?: string) => {
@@ -30,6 +31,7 @@ export function translationTexts(source: TranslationSource, items: NewsItem[]): 
         texts.push({ itemId: String(item.id), field, original })
     }
     add("description", description)
+    if (source === "community") add("title", item.title)
     // Split Show HN headings already have a separate product name; leave that name alone.
     // Unsplit sentence headings still need translation. Short names stay verbatim.
     if (source === "showhn" && !description && item.title.trim().split(/\s+/).length >= 3)
@@ -46,7 +48,7 @@ export function applyTranslations(source: TranslationSource, items: NewsItem[], 
     const product = item.extra?.product
     return {
       ...item,
-      title: source === "showhn" ? text(item, "title", item.title)! : item.title,
+      title: source === "showhn" || source === "community" ? text(item, "title", item.title)! : item.title,
       extra: {
         ...item.extra,
         hover: text(item, "description", item.extra?.hover),

@@ -1,4 +1,15 @@
 {
+  "community": {
+    "title": "官方动态",
+    "name": "社区音量",
+    "type": "realtime",
+    "desc": "AI 官方 X 账号动态：模型按地区、产品按方向筛选，每日采样，保留最近 3 天的动态。",
+    "column": "tech",
+    "home": "https://x.com/",
+    "color": "sky",
+    "interval": 86400000,
+    "maxItems": 240
+  },
   "openrouter": {
     "redirect": "openrouter-ranking",
     "name": "OpenRouter",

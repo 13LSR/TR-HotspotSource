@@ -63,4 +63,10 @@ export interface SourceOption {
   hiddenDate?: boolean
 }
 
+export interface SourceResult {
+  items: NewsItem[]
+  updatedTime: number
+  info?: { community?: { message?: string, retryAfterMs?: number } }
+}
 export type SourceGetter = () => Promise<NewsItem[]>
+export type ManagedSourceGetter = () => Promise<SourceResult>

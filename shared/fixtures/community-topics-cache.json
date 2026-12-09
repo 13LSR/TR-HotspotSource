@@ -1,0 +1,653 @@
+[
+  {
+    "id": "2130603359417541069",
+    "handle": "TencentHunyuan",
+    "text": "Hy3D PolyGen 3.0 is live, in Pro and flash.\n\nImage or high-poly in, artist-grade low-poly out:\n🔹 4K spatial precision\n🔹 Up to 60K faces, user-defined\n🔹 Native quads, auto part splitting\n🔹 As fast as 15s\n\nTry it in Tencent Hy 3D Studio or API 👇\nAPI：https://t.co/4UN2qnxdM6 \nTencent Hy 3D Studio：https://t.co/sXm3ETTM6a",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130596281084993552",
+    "handle": "ViduAI_official",
+    "text": "A close-up is where a digital human stops being a demo.\nS3-Avatar is built for it: expression that lands with the sentence, lip movement that holds at close range, and a face that stays the same face as the camera comes in.\nTwo more drops this year. 🎄💳\nA Christmas release.\nA year-end credit package.\nNo price tags yet — the numbers land when they are final.\n▶ S3-Avatar\nhttps://t.co/HvCINxhqK9\n#ViduS3 #DigitalHuman",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "other"
+      ]
+    },
+    "reason": "S3-Avatar 模型能力介绍；同批 Vidu S3 公告明确列出该模型"
+  },
+  {
+    "id": "2130593214751261029",
+    "handle": "iflytek1999",
+    "text": "What if your meeting notes could do more than just take notes? ✍️\n\nWatch how iFLYTEK AINOTE 2 turns handwritten notes and live transcripts into meeting summaries, action items, and calendar reminders — all in one seamless experience.\n\nSee it in action at GITEX GLOBAL 2026!\n\n📍 Dubai Exhibition Centre, Expo City Dubai, Dubai, UAE\n🗓️ December 8–11, 2026\n🎟️ Booth: Hall S3-C20\n\n#iFLYTEK #AINOTE #GITEXGLOBAL2026 #AI #SmartOffice",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "AINOTE 2 会议笔记功能演示，附展会地点"
+  },
+  {
+    "id": "2130564119715856493",
+    "handle": "Kling_ai",
+    "text": "Ready to unwrap a new creative challenge? 🎅🎁 #KlingAI",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "创作挑战预告，没有模型能力或产品功能信息"
+  },
+  {
+    "id": "2130561610251149464",
+    "handle": "MiniMax_AI",
+    "text": "Efficiency Is All You Need.\n\nMiniMax Code uses 57% fewer raw tokens than Claude Code, within 0.6 benchmark points.\n\nOur research explores three dimensions of agent efficiency: token consumption, human attention and workflow reuse.\n\nA breakdown below. ↓",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130560696266211422",
+    "handle": "Baidu_Inc",
+    "text": "Baidu AI Cloud is teaming up with @BAI_AGI, and there's plenty in the works 🤝",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "ecosystem"
+      ]
+    },
+    "reason": "明确 Baidu AI Cloud 云产品合作，产品动态不限于功能发布"
+  },
+  {
+    "id": "2130556545406763101",
+    "handle": "ManusAI",
+    "text": "We won App of the Day on the @AppStore in Australia and New Zealand.\n\nHere's something a little special: 100,000 free credits each, 72 hours, on us. For new and existing users.\n\nBring your mates.\n\nOpen to users in Australia and New Zealand only.\n\n#OnTheAppStore",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "面向新老用户的应用免费额度活动"
+  },
+  {
+    "id": "2130478154963992655",
+    "handle": "OpenBMB",
+    "text": "Can't wait to welcome you to Beijing, Josh! 💙 Small models can make a big difference for industries with limited resources. Excited to hear your insights and connect with you in person at Tech Day! 🙌",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "正文明确讨论小模型在资源有限行业的作用，另附活动邀约"
+  },
+  {
+    "id": "2130453047289487732",
+    "handle": "NousResearch",
+    "text": "Hermes Agent started in the terminal, then moved into the desktop, and now the UI has been beautifully redesigned from the ground up in v1.0.0 along with a matching web interface you can use from anywhere\n\nGet started with Hermes Desktop or the Webapp at https://t.co/j55I2zP6jM",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130432941574807867",
+    "handle": "cerebras",
+    "text": "Nvidia, Google, AMD, and Cerebras all face the same problem: cooling their chips. How do we keep speeding up AI chips without overheating them?\n\nThe Cerebras WSE has about 57x the silicon area of a Nvidia H100 GPU, increasing the size of the cooling challenge.\n\nWe invested in liquid cooling from the start. Water can carry far more heat than the same volume of air. Here's how Cerebras cools the WSE with our liquid-cooled cold plate.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "WSE 芯片与液冷产品技术介绍"
+  },
+  {
+    "id": "2130429982266843333",
+    "handle": "OpenAI",
+    "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response.\n\nSearchlight brought the finding to us to help determine how far it reached. One of the hardest parts of investigating a flaw in widely used software is figuring out what the same bug lets an attacker do in different products. Together, we used Codex to trace the flaw through Microsoft Exchange and SharePoint, verified its impact in our lab, and reported our findings to Microsoft.\n\nAs our models improve, one of the clearest measures of AI’s progress in cybersecurity will be how much we can shorten the time between finding a flaw and patching the last affected machine.\n",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130429245608599986",
+    "handle": "togethercompute",
+    "text": "Come by our booth at NeurIPS for a great lineup of talks!\n\nLearn about:\n1/ PD disaggregation\n2/ How research goes into production at Together\n3/ RL and post-training\n4/ Model compression with @PrismML \n5/ Nemotron reasoning models\n6/ Careers at Together AI\n\nSe you here!",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "展会日程列举 Nemotron 等议题，没有模型发布"
+  },
+  {
+    "id": "2130421608263065931",
+    "handle": "ideogram_ai",
+    "text": "You can now use Nano Banana 3 in ChatGPT with Ideogram.\n\nThe ideas and references you’ve already shared in the conversation are your brief. Ask Ideogram for a first draft, then refine it in the same chat until you have a finished design.\n\nhttps://t.co/LawYdBW9QO",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal"
+      ]
+    },
+    "reason": "Ideogram 在 ChatGPT 中提供图像模型使用入口"
+  },
+  {
+    "id": "2130419623757496408",
+    "handle": "IBMResearch",
+    "text": "Paul Horn championed scientists and their ideas, encouraged researchers to challenge conventional wisdom, and helped lay the foundations for some of the most significant advances in modern computing.\n\nJoin us in remembering Paul.",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "人物纪念"
+  },
+  {
+    "id": "2130419013385908339",
+    "handle": "PrimeIntellect",
+    "text": "The case for open superintelligence\n\nWhy the future will be trillions of self-improving agents, owned by the people, firms and nations whose own experience trains them",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "开放超级智能观点，没有具体模型或产品"
+  },
+  {
+    "id": "2130414751377170714",
+    "handle": "awscloud",
+    "text": "@AtlantaFalcons @Bengals 🏈 🇪🇸 Did you guess correct?",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "体育互动回复"
+  },
+  {
+    "id": "2130413086062346464",
+    "handle": "cohere",
+    "text": "Find them here:\n\nhttps://t.co/XTggkKzHKM",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "仅链接引导，正文不足以识别指代"
+  },
+  {
+    "id": "2130399856275710010",
+    "handle": "NVIDIAAI",
+    "text": "Serve more coding agents while keeping sessions responsive.\n\nIn early benchmarks at high per-user token rates, @Amazon Ergo on @NVIDIA Vera Rubin NVL72 delivered up to 10x the throughput per GPU and an estimated 6x the tokens per dollar vs. NVIDIA GB300 NVL72.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "ecosystem"
+      ]
+    },
+    "reason": "推理硬件吞吐与成本测试"
+  },
+  {
+    "id": "2130398286200659974",
+    "handle": "AdobeFirefly",
+    "text": "Generate the image, then control every piece of it. Gemini Nano Banana 3, now in Firefly: https://t.co/4NIGKn0Unu",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130380804639375667",
+    "handle": "AnthropicAI",
+    "text": "It is an estimated 700 to 900km across, about a third the diameter of Pluto. A team at MIT found the same object independently, and Nolan has now joined their paper as a co-author.\n\nRead more:",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "天体发现的后续说明，没有模型或产品信息"
+  },
+  {
+    "id": "2130379198279930051",
+    "handle": "OpenRouter",
+    "text": "Gemini 4 Neon was the top model for coding on OpenRouter during the week of Nov 23.\n\nData: paid spend on the platform, taken from our State of AI report: https://t.co/iL16rHZme6\n\nCoding is also becoming more model diverse, as the falling share to the top model shows.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "ecosystem"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130375403709796491",
+    "handle": "perplexity_ai",
+    "text": "We've built a collection of security Teammates to get you started:\n",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "可使用的 security Teammates 集合"
+  },
+  {
+    "id": "2130369343355514913",
+    "handle": "SalesforceDevs",
+    "text": "📣 AI Skills in Agentforce Coworker are now generally available.\n\nLearn how to design specialized Agentforce agents that bring existing Apex and Flow logic into reusable AI Skills, enabling business users to streamline repeatable tasks.\n\nExplore best practices from @Salesforce Developer Advocate @msrivastav13:",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "Agentforce Coworker 技能正式可用"
+  },
+  {
+    "id": "2130362376121925683",
+    "handle": "Replit",
+    "text": "Your @Microsoft work context, now in Replit.\n\nWork IQ is now available in Replit for enterprise teams. \n\nBring permission-aware context from @microsoft365  and business applications into everything you build with Replit, including mail, calendar, docs, @SharePoint, and more with the speed, accuracy and trust enterprises need.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "Replit 接入 Work IQ 工作上下文"
+  },
+  {
+    "id": "2130357485814866228",
+    "handle": "LumaLabsAI",
+    "text": "Get start today in Luma -",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal"
+      ]
+    },
+    "reason": "正文明确引导使用 Luma，产品指代清楚"
+  },
+  {
+    "id": "2130350896899035367",
+    "handle": "runwayml",
+    "text": "Nano Banana 3 is now available in Runway.\n\nGenerate images at up to 8K resolution, with transparent backgrounds, mask edits, upscaling, layers and editable SVG designs. Multiple thinking modes let you choose how much reasoning goes into each image. Try it now at the link below.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal"
+      ]
+    },
+    "reason": "Runway 接入已有图像模型"
+  },
+  {
+    "id": "2130349267562946579",
+    "handle": "MistralAI",
+    "text": "All you need for Christmas is Mistral Apps.\nHosting, auth, a database and no API keys hiding in your app.\n\n@megaconfidence walks you through it: https://t.co/ACtRJ9qkqZ",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "ecosystem"
+      ]
+    },
+    "reason": "Mistral Apps 托管、鉴权、数据库能力"
+  },
+  {
+    "id": "2130347351772684374",
+    "handle": "GoogleDeepMind",
+    "text": "It brings consistent characters, reliable multi-turn edits, HEX color control, real-world knowledge and up to 8K exports (features, limits & availability vary by product, country & plan).\n\nRolling out in @GeminiApp, @GoogleAIStudio, @FlowbyGoogle and more →",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal",
+        "ecosystem"
+      ]
+    },
+    "reason": "图像编辑能力在 Gemini App、AI Studio、Flow 上线"
+  },
+  {
+    "id": "2130332900449001661",
+    "handle": "AIatMeta",
+    "text": "Today we're releasing Muse Ember 1.1, an update to our smallest, most efficient model.\n\nMuse Ember 1.1 pushes the intelligence-efficiency frontier even further, delivering stronger performance across agents, coding, and multimodal evaluations at roughly half the cost per task compared to Muse Ember 1.0. It works especially well as a subagent, with a larger model like Muse Wonder handling planning while Muse Ember takes on repeated tasks.\n\nFree through December 15. Muse Ember 1.1 is available today on Muse Code and the Meta Model API as muse-ember-1.1. After a week, it’s priced at $0.07 per million input tokens and $0.35 per million output tokens, 30% below Muse Ember 1.0, with no premium for long prompts.\n\nLearn more on our research blog:",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "us"
+      ]
+    },
+    "reason": "Muse Ember 模型版本更新与定价"
+  },
+  {
+    "id": "2130331337433526644",
+    "handle": "ElevenLabs",
+    "text": "What happens before and after a conversation shapes the customer's experience as much as the conversation itself.\n\nThat’s why we built Memory and Routines: so agents start with context and the next steps happen automatically.\n\nNow in beta:",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "智能体 Memory 和 Routines 功能进入 beta"
+  },
+  {
+    "id": "2130301188612702403",
+    "handle": "AntLingAGI",
+    "text": "Thanks for highlighting this, @NielsRogge! Ling-3.2-flash reached a 19.1% pass rate on Terminal-Bench-Science, up from 4.3% for Ling-3.1-flash-1019. We’d love to see how researchers and engineers put the open weights to work in their own workflows.",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130290328305565878",
+    "handle": "claudeai",
+    "text": "With QuickBooks in Claude, you can now categorize your business's transactions, reconcile your accounts, and manage your bills. You review and approve changes before they're saved.\n\nAvailable on all Claude plans in the US.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "Claude 接入 QuickBooks 业务操作"
+  },
+  {
+    "id": "2130240339294486818",
+    "handle": "ViduAI_official",
+    "text": "Vidu S3 is live.\nTwo models, one direction:\nS3-Avatar — a character that keeps talking, and keeps changing.\nS3-Editing — a stream that gets rewritten while it runs.\nReal-time, interactive, editable.\n▶ Try S3 https://t.co/BHyKUL6H9O\n#ViduS3 #RealTimeAI",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "other"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130221780287811835",
+    "handle": "HuaweiCloud1",
+    "text": "Huawei Cloud LatAm Spark 2026 has kicked off in Cancun, Mexico. At the summit, Huawei Cloud unveiled its Agentic Cloud portfolio, alongside a 1+4+N model and the \"Huawei Cloud LatAm - Agent Partner Program\" aimed at accelerating agentic AI adoption across Latin America.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents",
+        "ecosystem"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130170589197611136",
+    "handle": "MiniMax_AI",
+    "text": "It's been an exciting few days since the launch of MiniMax M4. \n \nWe look forward to bringing M4 to more users around the world. If you're interested in partnering with us, we'd love to hear from you.  \n\nHere's a quick note on MiniMax M4 and where to access it today ↓",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130149782136229923",
+    "handle": "Kling_ai",
+    "text": "More room to experiment, zero generation costs (for now). ✨\n\nExplore Kling Image 4.0 on Comfy Router. #KlingAI #KlingImage4",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130124438154977742",
+    "handle": "AntLingAGI",
+    "text": "Introducing LingDT-Decision-Fast-1.0, Ant Digital’s new open-source decision model built on Ant Ling’s Ling-3.0-tiny.\n• 66.65% macro average across 10 information extraction benchmarks, ranking #1 among 9 evaluated models\n• 85.56% macro accuracy across 15 single-choice benchmarks, outperforming Jev 1.13.0\n• Up to 2.83× request throughput vs. its 4B predecessor\nFaster decisions. Native information extraction. Built for AI agents.\nFor detailed benchmark results, see our Hugging Face model card:",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130109459586547816",
+    "handle": "NVIDIAAI",
+    "text": "Open models let developers experiment, fine-tune for their needs, and run models locally.\n\nWatch NVIDIA’s @KariBriski talk open models with @munster_gene and @dougclinton. 👇",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "us"
+      ]
+    },
+    "reason": "正文具体描述开放模型的试验、微调和本地运行能力"
+  },
+  {
+    "id": "2130064491316445213",
+    "handle": "pika_labs",
+    "text": "Or try it through the Pika API Club",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "multimodal",
+        "ecosystem"
+      ]
+    },
+    "reason": "明确命名的 Pika API Club 使用入口"
+  },
+  {
+    "id": "2130059797835776248",
+    "handle": "awscloud",
+    "text": "Don't just catch up on AWS re:Invent. Get involved. Register free today.",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "re:Invent 活动报名"
+  },
+  {
+    "id": "2130054281713852693",
+    "handle": "perplexity_ai",
+    "text": "A Perplexity Computer workflow investigates each Dependabot alert, confirms whether we're affected, patches the dependency, and tests the app locally.\n\nA person still approves the merge, but human judgment no longer has to drive every investigative step.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130050593519784115",
+    "handle": "togethercompute",
+    "text": "NeurIPS day two is here and we have another big day of talks at our booth! Come see @KaitlynZhou @drnugent @__sylvie_l__  @HessianFree (from @PrismML) @reyna_abhyankar @hasith_v @jisenli_ai and more! \n\nCheck out the schedule👇",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "展会讲座日程"
+  },
+  {
+    "id": "2130040419996340275",
+    "handle": "OpenRouter",
+    "text": "Open-weight models went from about 30% to 76% of all tokens on OpenRouter this year.\n\nSo what changed? @PeterJ_Walker from OpenRouter and @IreneSolaiman from @huggingface are going live on Dec 10 at 9am PT to chat through what we saw this year, including why top benchmark models are rarely the most used and if model loyalty is disappearing.\n\nSave your spot:",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "ecosystem"
+      ]
+    },
+    "reason": "正文给出 OpenRouter 平台 token 用量份额变化，另附直播邀约"
+  },
+  {
+    "id": "2130029641360392583",
+    "handle": "AdobeFirefly",
+    "text": "Can Adobe Firefly generate some caffeine for me this morning?",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "咖啡因玩笑提问，没有实际产品能力更新"
+  },
+  {
+    "id": "2130022577032790216",
+    "handle": "NousResearch",
+    "text": "Agreed! Grok Bot is great if you need a simple tool that works the way Elon thinks it should on the model he chooses for you.\n\nFor everyone else who wants a powerful agent they can use on their own terms, there's Hermes Agent. And it's more than great, it's fucking incredible.",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2130014554193027311",
+    "handle": "SalesforceDevs",
+    "text": "🚀 Join AIforce League: India Series. \n\nFrom Dec 12 to Jan 23, explore the latest @Salesforce AI innovations - AIforce, HXL, Slackforce, Coworker, Agent Fabric + Agentic Identity and turn what you learn into action through exciting challenges.\n\nWhether you’re a Developer, Admin, Architect, or just starting your AI journey, there’s something for everyone!\n\nHere’s what you can look forward to:\n✅ Expert-led demo and Well-Architected Framework\n✅ Hands-on challenges\n✅ A chance to win amazing prizes (T&Cs apply)\n\n Register now:",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "工作坊及挑战赛报名，产品名只是活动内容"
+  },
+  {
+    "id": "2130004887278624796",
+    "handle": "IBMResearch",
+    "text": "AI is exposing weaknesses in today’s cryptography, and the NSA &amp; NCSC are urging organizations to accelerate post-quantum migration.\n\nJoin Jay Gambetta and quantum-safe leaders as they share a blueprint on visibility, automation, and staged PQC deployment: https://t.co/0SwlOcfYnY",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "量子安全话题讨论邀约，没有具体产品发布"
+  },
+  {
+    "id": "2129999710362718286",
+    "handle": "StepFun_ai",
+    "text": "We’re excited to team up with @opencode to make Step 5 even more accessible!\n\nAvailable from December 7, 8 AM to December 21, 8 AM (PT).\n\nFor the next two weeks, bring your most ambitious projects. Happy building!",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2129989597614510302",
+    "handle": "nvidia",
+    "text": "22 questions with the person behind the 🤗.\n\nWe caught up with @huggingface co-founder and CEO @ClementDelangue to talk AI, open models, and life outside of work.",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "人物采访，开放模型只是话题"
+  },
+  {
+    "id": "2129985779057426437",
+    "handle": "ElevenLabs",
+    "text": "When someone requests an insurance quote, waiting an hour for a callback means they’ve already moved on.\n\nWith ElevenAgents, @NerdWallet cut time to first call from over an hour to under a minute and lifted leads reached from 63% to 83%.\n\nTheir licensed agents now get 260 hours a month back to advise customers instead of chasing callbacks.\n\nRead the full story:",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2129970329221222599",
+    "handle": "runwayml",
+    "text": "Try it now:",
+    "expected": {
+      "section": "updates",
+      "groups": [
+        "general"
+      ]
+    },
+    "reason": "仅 Try it now，正文不足以识别指代"
+  },
+  {
+    "id": "2129962768455389488",
+    "handle": "MistralAI",
+    "text": "Mistral Multimodal Embed, aka Clipstral, our new Forged model for visual search, in action for crop diagnosis.\n\nWhich plants are sick? Checking photos by eye is slow.\n\nDescribe it: “a tomato plant with late blight: dark brown blotches on the leaves and stems.”\n\nIn 75 photos, Clipstral’s top 3 are all late blight. The first healthy tomato comes at #27.\n\nForged models are domain-specialized models built on Mistral Forge that outperform frontier models on specific tasks at much lower cost and compute.\n\nMore here:",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "other"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  },
+  {
+    "id": "2129932663045951649",
+    "handle": "TencentHunyuan",
+    "text": "Glad to see Hy4 flash noted for best cost-efficiency on the frontier, with Hy4 also delivering solid results. Thanks @chenru_duan and the team for the rigorous evaluation—still a long way to go for AI in real experimental science.\n🧪 🟰⚛️ FrontierExperiment is built on 100 private full-cycle lab records, challenging models to design experiments, draft protocols, and analyze raw data using solely the knowledge available at every step.",
+    "expected": {
+      "section": "models",
+      "groups": [
+        "china"
+      ]
+    },
+    "reason": "Hy4 模型成本与实验评测"
+  },
+  {
+    "id": "2129931121853137072",
+    "handle": "OpenBMB",
+    "text": "📊 It’s Monday. The new CSV is in, and your team wants to know what changed since last week.\n\n@GPAzer built Weekly Analyst for that recurring question. When its change detector flags a spike or a drop, a LoRA-adapted MiniCPM-V 4.7 1B chooses which queries to run and drafts a brief locally on your CPU using llama.cpp. If nothing gets flagged, the agent skips the model call.\n\n🔎 Code calculates the figures and draws the charts. A separate check recalculates the numbers, and the report only goes out after you approve it.\n\n🧪 A quiet week can still hide a change. In the developer’s held-out test, the detector caught 21% of the changes it was meant to flag, below its 80% target.\n\n📊 Try the demo\nhttps://t.co/N1usyiSvht\n\n📂 Explore the project on GitHub\nhttps://t.co/B7WTOqRuv6\n\n🤗 Get the LoRA adapter on Hugging Face\nhttps://t.co/VnjGAm9e9X\n\n#MiniCPM #OpenBMB #LocalAI",
+    "expected": {
+      "section": "products",
+      "groups": [
+        "agents"
+      ]
+    },
+    "reason": "保留：已人工复核原文主题"
+  }
+]

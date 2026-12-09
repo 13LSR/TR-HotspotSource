@@ -1,4 +1,5 @@
 import process from "node:process"
+import { COMMUNITY_POST_LIMIT } from "./community"
 import { Interval } from "./consts"
 import { typeSafeObjectFromEntries } from "./type.util"
 import type { OriginSource, Source, SourceID } from "./types"
@@ -14,6 +15,17 @@ const Time = {
 }
 
 export const originSources = {
+  "community": {
+    name: "社区音量",
+    title: "官方动态",
+    color: "sky",
+    column: "tech",
+    type: "realtime",
+    home: "https://x.com/",
+    interval: Time.Day,
+    maxItems: COMMUNITY_POST_LIMIT,
+    desc: "AI 官方 X 账号动态：模型按地区、产品按方向筛选，每日采样，保留最近 3 天的动态。",
+  },
   "openrouter": {
     name: "OpenRouter",
     color: "violet",

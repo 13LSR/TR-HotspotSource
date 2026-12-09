@@ -15,7 +15,8 @@
 | Show HN | 热门新产品、得分、评论数与发布日期 |
 | Product Hunt | 产品名称、赞数、评论数与发布日期，需要 Developer Token |
 | GitHub Trending | 仓库作者头像、总 Star 与今日新增 Star |
-| 中文翻译 | Show HN、Product Hunt、GitHub 支持 Index-Translate 翻译、D1 译文缓存与原文切换 |
+| 中文翻译 | Show HN、Product Hunt、GitHub、社区音量支持 Index-Translate 翻译、D1 译文缓存与原文切换 |
+| 社区音量 | 46 个模型发布源与 25 个产品发布源，去重采集 67 个 X 账号；按推文原文区分模型、产品与其他动态，模型按发布源地区、产品按内容方向筛选，显示正文、头像、日期、点赞与转发 |
 | CSDN / 开源中国 | CSDN 热榜、通过 Google News RSS 聚合的开源中国资讯 |
 
 保留 NewsNow 的多来源阅读、搜索、自定义栏目、PWA 与可选 GitHub 登录。来源可用性取决于部署环境网络及上游服务。OpenRouter 份额为前 20 名内部份额，「提供商」汇总按模型开发方统计，具体口径见 [OpenRouter 说明](docs/openrouter.md)。
@@ -50,6 +51,8 @@ pnpm dev
 5. 使用中文翻译时，添加运行时变量 `TRANSLATION_ENABLED=true`，并按 [翻译配置](docs/translation.md) 设置模型接口与每日预算。已有部署升级后也需要临时开启 `INIT_TABLE=true`，访问支持翻译的栏目以初始化新增的三张表。
 6. 确认所需表已创建后，可将 `INIT_TABLE` 改为 `false`；如需 GitHub 登录，先完成用户表初始化。
 
+社区音量需要配置 Bright Data 运行时密钥与 D1 表，详见 [社区音量配置与完整平台清单](docs/community.md)。免费额度取决于账户资格，按返回记录计量。
+
 通过 Wrangler 部署时，将 `example.wrangler.toml` 复制为 `wrangler.toml`，填写真实数据库 ID。完整说明见 [Cloudflare 与 OpenRouter](docs/openrouter.md)。本仓库尚未配置上线域名，部署后请补充本站 canonical URL、社交分享图的绝对地址和 sitemap。
 
 GitHub OAuth 登录为可选功能，需配置 `G_CLIENT_ID`、`G_CLIENT_SECRET`、`JWT_SECRET`，回调地址为 `https://你的域名/api/oauth/github`。
@@ -63,6 +66,7 @@ GitHub OAuth 登录为可选功能，需配置 `G_CLIENT_ID`、`G_CLIENT_SECRET`
 - 单元测试：`pnpm exec vitest run`；类型检查：`pnpm typecheck`。
 - [贡献指南](CONTRIBUTING.md) · [问题反馈](https://github.com/13LSR/TR-HotspotSource/issues)
 - [GitHub 热榜](docs/github.md) · [产品栏目](docs/product-sources.md) · [CSDN 与开源中国](docs/community-sources.md) · [抓取超时排查](docs/source-network.md)
+- [社区音量：平台清单、分类与采集说明](docs/community.md)
 - [中文翻译（Index-Translate）](docs/translation.md)
 
 ## 许可证与致谢

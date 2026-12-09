@@ -8,6 +8,7 @@ declare module 'glob:./sources/{*.ts,**/index.ts}' {
   export const cankaoxiaoxi: typeof import('./sources/cankaoxiaoxi')
   export const chongbuluo: typeof import('./sources/chongbuluo')
   export const cls: typeof import('./sources/cls/index')
+  export const community: typeof import('./sources/community')
   export const coolapk: typeof import('./sources/coolapk/index')
   export const csdn: typeof import('./sources/csdn')
   export const dongqiudi: typeof import('./sources/dongqiudi')

@@ -15,7 +15,7 @@ export function TranslationToolbar({ original, toggleOriginal, status }: {
           ? "翻译尚未启用，当前显示原文"
           : status === "pending" || !status
             ? "中文优先 · 新内容翻译中，先显示原文"
-            : "中文优先 · 产品名、仓库名保留原文"
+            : ""
   return (
     <div className="px-2 py-3 border-b border-neutral-400/15">
       <div className="flex flex-wrap items-center gap-2">
@@ -29,7 +29,7 @@ export function TranslationToolbar({ original, toggleOriginal, status }: {
         </button>
         <span className="text-xs op-60 leading-relaxed">英文很吊？！那就切换回原文省省翻译token👉👈</span>
       </div>
-      <p aria-live="polite" className="mt-2 text-xs op-60">{message}</p>
+      {message && <p aria-live="polite" className="mt-2 text-xs op-60">{message}</p>}
     </div>
   )
 }

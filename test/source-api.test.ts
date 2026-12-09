@@ -18,6 +18,7 @@ vi.mock("#/getters", () => ({ getters: {
   "openrouter-latest": mocks.fetch,
   "openrouter-ranking": mocks.fetch,
   "github-trending-today": mocks.fetch,
+  "community": mocks.fetch,
 } }))
 vi.mock("#/database/cache", () => ({ getCacheTable: async () => ({ get: mocks.get, set: mocks.set }) }))
 
@@ -43,13 +44,13 @@ describe("source API cache policy", () => {
     mocks.query.id = id
     const result = await handler(event)
     expect(result.items).toHaveLength(count)
-    expect(mocks.set).toHaveBeenCalledWith(id, items.slice(0, count))
+    expect(mocks.set).toHaveBeenCalledWith(id, items.slice(0, count), now)
   })
 
   it("caches a valid empty new-model result", async () => {
     mocks.fetch.mockResolvedValue([])
     expect((await handler(event)).items).toEqual([])
-    expect(mocks.set).toHaveBeenCalledWith("openrouter-latest", [])
+    expect(mocks.set).toHaveBeenCalledWith("openrouter-latest", [], now)
   })
 
   it("keeps ordinary sources' empty-result behavior", async () => {
@@ -84,6 +85,31 @@ describe("source API cache policy", () => {
     mocks.get.mockResolvedValue({ items, updated: now - OPENROUTER_DAY })
     mocks.fetch.mockRejectedValue(new Error("upstream unavailable"))
     expect(await handler(event)).toMatchObject({ items, updatedTime: now - OPENROUTER_DAY, status: "cache" })
+    expect(mocks.set).not.toHaveBeenCalled()
+  })
+})
+
+describe("community API integration", () => {
+  it("checks managed job state even with recent cached content and does not advance its timestamp", async () => {
+    mocks.query.id = "community"
+    mocks.get.mockResolvedValue({ items, updated: now - 1000 })
+    mocks.fetch.mockResolvedValue({ items, updatedTime: now - 1000, info: { community: { message: "running", retryAfterMs: 30000 } } })
+    const result = await handler(event)
+    expect(mocks.fetch).toHaveBeenCalledOnce()
+    expect(result.updatedTime).toBe(now - 1000)
+    expect(result.info.community.retryAfterMs).toBe(30000)
+    expect(mocks.set).not.toHaveBeenCalled()
+  })
+  it("caches a successful empty managed snapshot with its real timestamp", async () => {
+    mocks.query.id = "community"
+    mocks.fetch.mockResolvedValue({ items: [], updatedTime: now - 1000 })
+    await handler(event)
+    expect(mocks.set).toHaveBeenCalledWith("community", [], now - 1000)
+  })
+  it("does not mark an unconfigured source as freshly updated", async () => {
+    mocks.query.id = "community"
+    mocks.fetch.mockResolvedValue({ items: [], updatedTime: 0 })
+    expect((await handler(event)).updatedTime).toBe(0)
     expect(mocks.set).not.toHaveBeenCalled()
   })
 })
